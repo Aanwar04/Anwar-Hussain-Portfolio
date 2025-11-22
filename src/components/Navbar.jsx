@@ -42,7 +42,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
+          <img src={logo} alt='Anwar Hussain logo' className='w-9 h-9 object-contain' />
           <p className='text-white text-[18px] font-bold cursor-pointer flex '>
             Anwar &nbsp;|&nbsp; Developer &nbsp;|&nbsp; Tech Consultant
           </p>
@@ -77,7 +77,7 @@ const Navbar = () => {
         <div className='sm:hidden flex flex-1 justify-end items-center'>
           <img
             src={toggle ? close : menu}
-            alt='menu'
+            alt='Navigation menu toggle'
             className='w-[28px] h-[28px] object-contain'
             onClick={() => setToggle(!toggle)}
           />

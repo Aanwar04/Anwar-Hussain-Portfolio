@@ -1,11 +1,13 @@
 import React, { useRef, useEffect } from "react";
 import { Tilt } from "react-tilt";
+import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { styles } from "../styles";
 import { services } from "../constants";
 import { SectionWrapper } from "../hoc";
+import { staggerContainer, staggerItem, hoverScale, hoverGlow } from "../utils/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,23 +32,47 @@ const useGsap = (elementRef, animation, delay = 0) => {
 };
 
 const ServiceCard = ({ index, title, icon }) => {
-  const cardRef = useRef(null);
-  useGsap(cardRef, {
-    from: { opacity: 0, y: 100, scale: 0.8 },
-    to: { opacity: 1, y: 0, scale: 1, duration: 1, ease: "power3.out" },
-  }, index * 0.2);
-
   return (
-    <Tilt className="xs:w-[250px] w-full">
-      <div ref={cardRef} className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
-        <div className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col">
-          {icon && (
-            <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-          )}
-          <h3 className="text-[20px] font-bold text-center bg-gradient-to-r from-[#915EFF] via-[#60A5FA] to-[#34D399] bg-clip-text text-transparent">{title}</h3>
-        </div>
-      </div>
-    </Tilt>
+    <motion.div
+      variants={staggerItem(index * 0.1)}
+      whileHover={hoverScale}
+      whileTap={{ scale: 0.95 }}
+      className="xs:w-[250px] w-full"
+    >
+      <Tilt className="w-full">
+        <motion.div
+          className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
+          whileHover={hoverGlow}
+          transition={{ duration: 0.3 }}
+        >
+          <motion.div
+            className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col cursor-pointer"
+            whileHover={{
+              background: "linear-gradient(135deg, rgba(145, 94, 255, 0.1), rgba(96, 165, 250, 0.1))",
+            }}
+            transition={{ duration: 0.3 }}
+          >
+            {icon && (
+              <motion.img
+                src={icon}
+                alt={title}
+                className="w-16 h-16 object-contain"
+                loading="lazy"
+                whileHover={{ rotate: 5, scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              />
+            )}
+            <motion.h3
+              className="text-[20px] font-bold text-center bg-gradient-to-r from-[#915EFF] via-[#60A5FA] to-[#34D399] bg-clip-text text-transparent"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.2 }}
+            >
+              {title}
+            </motion.h3>
+          </motion.div>
+        </motion.div>
+      </Tilt>
+    </motion.div>
   );
 };
 
@@ -91,13 +117,17 @@ const About = () => {
         </a>
       </div>
 
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-items-center gap-10">
+      <motion.div
+        className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-items-center gap-10"
+        variants={staggerContainer(0.1, 0.2)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         {services.map((service, index) => (
-          <div className="w-full glass rounded-[20px] p-[1px]">
-            <ServiceCard key={service.title} index={index} {...service} />
-          </div>
+          <ServiceCard key={service.title} index={index} {...service} />
         ))}
-      </div>
+      </motion.div>
     </>
   );
 };
