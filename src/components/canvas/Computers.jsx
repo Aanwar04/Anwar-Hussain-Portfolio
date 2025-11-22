@@ -7,6 +7,22 @@ import CanvasLoader from "../Loader";
 const Computers = () => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
 
+  // Fix NaN values in geometry
+  React.useEffect(() => {
+    computer.scene.traverse((child) => {
+      if (child.isMesh && child.geometry) {
+        const positions = child.geometry.attributes.position.array;
+        for (let i = 0; i < positions.length; i++) {
+          if (isNaN(positions[i])) {
+            positions[i] = 0;
+          }
+        }
+        child.geometry.attributes.position.needsUpdate = true;
+        child.geometry.computeBoundingSphere();
+      }
+    });
+  }, [computer]);
+
   return (
     <mesh>
       <hemisphereLight intensity={0.15} groundColor="black" />
@@ -63,7 +79,6 @@ const ComputersCanvas = () => {
           />
           <Computers />
         </Suspense>
-        <Preload all />
       </Canvas>
     )
   );

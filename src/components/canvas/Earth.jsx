@@ -7,8 +7,24 @@ import CanvasLoader from "../Loader";
 const Earth = () => {
   const earth = useGLTF("./planet/scene.gltf");
 
+  // Fix NaN values in geometry
+  React.useEffect(() => {
+    earth.scene.traverse((child) => {
+      if (child.isMesh && child.geometry) {
+        const positions = child.geometry.attributes.position.array;
+        for (let i = 0; i < positions.length; i++) {
+          if (isNaN(positions[i])) {
+            positions[i] = 0;
+          }
+        }
+        child.geometry.attributes.position.needsUpdate = true;
+        child.geometry.computeBoundingSphere();
+      }
+    });
+  }, [earth]);
+
   return (
-    <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />
+    <primitive object={earth.scene} scale={2.0} position-y={0} rotation-y={0} />
   );
 };
 
@@ -34,8 +50,6 @@ const EarthCanvas = () => {
           minPolarAngle={Math.PI / 2}
         />
         <Earth />
-
-        <Preload all />
       </Suspense>
     </Canvas>
   );

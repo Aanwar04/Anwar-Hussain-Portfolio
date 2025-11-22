@@ -75,14 +75,47 @@ export const slideIn = (direction, type, delay, duration) => {
   };
 };
 
-export const staggerContainer = (staggerChildren, delayChildren) => {
+export const staggerContainer = (staggerChildren = 0.1, delayChildren = 0) => {
   return {
     hidden: {},
     show: {
       transition: {
         staggerChildren: staggerChildren,
-        delayChildren: delayChildren || 0,
+        delayChildren: delayChildren,
+        ease: "easeOut",
       },
     },
   };
+};
+
+export const staggerItem = (delay = 0) => {
+  return {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 12,
+        delay: delay,
+      },
+    },
+  };
+};
+
+export const hoverScale = {
+  scale: 1.05,
+  transition: {
+    type: "spring",
+    stiffness: 300,
+    damping: 20,
+  },
+};
+
+export const hoverGlow = {
+  boxShadow: "0 0 20px rgba(145, 94, 255, 0.3)",
+  transition: {
+    duration: 0.3,
+  },
 };

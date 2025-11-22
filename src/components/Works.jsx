@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Tilt } from "react-tilt";
+import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -7,6 +8,7 @@ import { styles } from "../styles";
 import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
+import { staggerContainer, staggerItem, hoverScale, hoverGlow } from "../utils/motion";
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -83,35 +85,43 @@ const ProjectCard = ({
   }
 
   return (
-    <div ref={cardRef}>
+    <motion.div
+      ref={cardRef}
+      variants={staggerItem(index * 0.1)}
+      whileHover={hoverScale}
+      whileTap={{ scale: 0.95 }}
+    >
       <Tilt
         options={{
           max: 45,
           scale: 1,
           speed: 450,
         }}
-        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full"
+        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full cursor-pointer"
       >
         {image && (
           <div className="relative w-full h-[230px]">
             <img
               src={image}
-              alt="project_image"
-              className="w-full h-full object-cover object-left rounded-2xl"
+              alt={`Screenshot of ${name} project`}
+              className="w-full h-full object-cover object-center rounded-2xl"
+              loading="lazy"
             />
 
-            <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-              <div
-                onClick={() => window.open(source_code_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  src={github}
-                  alt="source code"
-                  className="w-1/2 h-1/2 object-contain"
-                />
+            {source_code_link && source_code_link.includes('github.com') && (
+              <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
+                <div
+                  onClick={() => window.open(source_code_link, "_blank")}
+                  className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+                >
+                  <img
+                    src={github}
+                    alt={`GitHub repository for ${name}`}
+                    className="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -131,7 +141,7 @@ const ProjectCard = ({
           ))}
         </div>
 
-        {!image && (
+        {!image && source_code_link && source_code_link.includes('github.com') && (
           <div className="mt-4 flex justify-end">
             <div
               onClick={() => window.open(source_code_link, "_blank")}
@@ -139,14 +149,14 @@ const ProjectCard = ({
             >
               <img
                 src={github}
-                alt="source code"
+                alt={`GitHub repository for ${name}`}
                 className="w-1/2 h-1/2 object-contain"
               />
             </div>
           </div>
         )}
       </Tilt>
-    </div>
+    </motion.div>
   );
 };
 
@@ -187,13 +197,24 @@ const Works = () => {
         </p>
       </div>
 
-      <div className="works-container mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-5">
+      <motion.div
+        className="works-container mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-5"
+        variants={staggerContainer(0.1, 0.2)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         {projects.map((project, index) => (
-          <div key={`project-${index}`} className="project-card transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
+          <motion.div
+            key={`project-${index}`}
+            className="project-card"
+            whileHover={hoverGlow}
+            transition={{ duration: 0.3 }}
+          >
             <ProjectCard index={index} {...project} />
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </>
   );
 };

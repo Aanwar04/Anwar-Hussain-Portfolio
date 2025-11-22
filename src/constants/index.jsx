@@ -1,4 +1,5 @@
 
+import React from 'react';
 import {
   logo,
   backend,
@@ -29,6 +30,7 @@ import {
   flood1,
   flood2,
   rider,
+  image,
 } from '../assets'
 
 
@@ -156,6 +158,37 @@ const experiences = [
 ];
 
 const projects = [
+  {
+    name: <><span className="text-red-500">🩸</span> BloodLine Connect</>,
+    description: (
+      <>
+        <a href="https://www.bloodlinesconnect.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline font-semibold">www.bloodlinesconnect.com</a><br />
+        <em>Founder & Lead Developer | June 2024 - Present | In Development - Alpha Testing</em><br /><br />
+        AI-powered blood donation platform reducing donor search time from 48 hours to 30 minutes through intelligent matching algorithms and real-time coordination, connecting donors in emergencies.<br /><br />
+        Built full-stack Progressive Web App with React 19 and Firebase, achieving <strong>89% match accuracy</strong> in alpha testing. Currently processing many emergency requests.<br /><br />
+        <strong>What Makes It Special:</strong><br />
+        - AI matching: blood compatibility + GPS proximity + urgency scoring<br />
+        - Multi-channel alerts: Push, SMS, WhatsApp (95% delivery rate)<br />
+        - Offline-capable PWA for low-bandwidth regions<br />
+        - Zero-registration emergency access<br />
+        - Real-time geospatial queries (5-50km radius)<br /><br />
+        
+        🌐 <a href="https://www.bloodlinesconnect.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">Try it: www.bloodlinesconnect.com</a><br /><br />
+        
+      </>
+    ),
+    tags: [
+      { name: "reactjs", color: "blue-text-gradient" },
+      { name: "firebase", color: "green-text-gradient" },
+      { name: "javascript", color: "pink-text-gradient" },
+      { name: "tailwind", color: "blue-text-gradient" },
+      { name: "pwa", color: "green-text-gradient" },
+      { name: "healthtech", color: "pink-text-gradient" },
+      { name: "socialimpact", color: "blue-text-gradient" },
+    ],
+    image: image,
+    source_code_link: "https://www.bloodlinesconnect.com",
+  },
   {
     name: "IoT-Based Flood Prediction System",
     description:

@@ -27,6 +27,7 @@ import threejs from "./tech/threejs.svg";
 import flood1 from './flood1.jpeg';
 import flood2 from './flood2.jpeg';
 import rider from './rider.jpeg';
+import image from './image.png';
 
 export {
   logo,
@@ -58,4 +59,5 @@ export {
   flood1,
   flood2,
   rider,
+  image,
 };

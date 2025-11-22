@@ -1,9 +1,11 @@
 import React, { useRef, useEffect } from "react";
+import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
+import { staggerContainer, staggerItem, hoverScale, hoverGlow } from "../utils/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +95,13 @@ const CategoryCard = ({ category, index }) => {
   const titleText = firstSpaceIndex > 0 ? category.title.slice(firstSpaceIndex + 1) : category.title;
 
   return (
-    <div ref={ref} className="w-full bg-tertiary/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-white/10 transition duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
+    <motion.div
+      ref={ref}
+      variants={staggerItem(index * 0.1)}
+      whileHover={{ ...hoverScale, ...hoverGlow }}
+      whileTap={{ scale: 0.95 }}
+      className="w-full bg-tertiary/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-white/10 transition duration-300 cursor-pointer"
+    >
       <div className="flex items-start gap-2 mb-4">
         {leadingIcon && <span className="text-[22px] leading-none select-none">{leadingIcon}</span>}
         <h3 className="text-[20px] font-bold bg-gradient-to-r from-[#915EFF] via-[#60A5FA] to-[#34D399] bg-clip-text text-transparent">{titleText}</h3>
@@ -106,7 +114,7 @@ const CategoryCard = ({ category, index }) => {
           ))}
         </ul>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -135,11 +143,17 @@ const Skills = () => {
         A snapshot of my current capabilities across development, collaboration, and problem-solving.
       </p>
 
-      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div
+        className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        variants={staggerContainer(0.1, 0.2)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         {categories.map((category, index) => (
           <CategoryCard key={category.title} category={category} index={index} />
         ))}
-      </div>
+      </motion.div>
     </>
   );
 };
